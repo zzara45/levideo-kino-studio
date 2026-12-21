@@ -13,7 +13,7 @@ h1 span{-webkit-mask:url(gold.png) center/100% 100% no-repeat;mask:url(gold.png)
 .still{transition:transform .65s cubic-bezier(.2,.8,.18,1),box-shadow .65s}
 .work:hover .still{transform:translateY(-12px) scale(1.025);box-shadow:0 20px 34px #0009}
 #author{display:flex;justify-content:flex-end;align-items:center;min-height:56vw;background:#100f0e;color:var(--ivory);isolation:isolate;overflow:hidden;padding:7vw var(--pad)}
-#author:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,#0b090839 55%,#0908068f),url(behind.png) center 22%/cover;z-index:-1;transform-origin:30% 26%;transform:scale(calc(1.02 + var(--pan)*.09))}
+#author:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,#0b090839 55%,#0908068f),url(behind.webp) center 22%/cover;z-index:-1;transform-origin:30% 26%;transform:scale(calc(1.02 + var(--pan)*.09))}
 #author .copy{width:42%;padding:0;transform:translateY(calc((.5 - var(--pan))*70px))}.copy small{color:var(--sand)}.copy h2{font-size:7vw}.copy p{color:#e0d9ce}.copy a:hover{color:var(--sand)}
 #color{background:#1b1918}.lab h3{font-size:clamp(28px,2.7vw,50px)}
 #color .head p{font-size:.92em;max-width:38ch}.lab{gap:4.5vw}.monitor{position:relative;overflow:hidden}
@@ -35,7 +35,7 @@ h1 span{-webkit-mask:url(gold.png) center/100% 100% no-repeat;mask:url(gold.png)
 .iris svg{margin:0;width:89%;transition:transform .75s cubic-bezier(.16,.65,.14,1)}.iris b{position:absolute;font:23px Arial}.draft:hover .iris svg,.draft:focus-visible .iris svg{transform:rotate(105deg) scale(1.1)}.draft:hover .iris{box-shadow:0 0 28px #ffcd9238}.draft span:last-child{text-align:left}.draft small{display:block;font-size:.65em;color:#d0c3b4;margin-top:4px}
 @media(min-width:901px){#works{min-height:100svh;display:flex;flex-direction:column;justify-content:center}.work strong{font-size:2.55vw}}
 @media(max-width:900px){#author .copy{width:46%}#author:before{background-position:35% center}#contact h2,#how h2{font-size:9vw}.topics{max-width:45vw}#works{padding-block:64px}#color .head p{max-width:52ch}.lab{gap:34px}}
-@media(max-width:700px){#author{padding:94vw var(--pad) 60px}#author .copy{width:100%}#author:before{background:linear-gradient(transparent 62%,#100f0e 99%),url(behind.png) 16% top/cover;height:107vw;transform-origin:20% top}.copy h2{font-size:13vw}
+@media(max-width:700px){#author{padding:94vw var(--pad) 60px}#author .copy{width:100%}#author:before{background:linear-gradient(transparent 62%,#100f0e 99%),url(behind.webp) 16% top/cover;height:107vw;transform-origin:20% top}.copy h2{font-size:13vw}
 .timeline{grid-template-columns:1fr 1fr;gap:28px 0;margin:44px 0 30px}.timeline button{gap:7px}.timeline svg{margin-top:29px;width:42px}.timeline strong{font-size:26px}#step{grid-template-columns:1fr;gap:10px;min-height:192px;align-content:start}#step em{font-size:38px}#how{padding-block:58px}#how h2,#contact h2{font-size:13vw}#contact{min-height:840px;background:linear-gradient(transparent,#100d0b 44%),url(camera.png) 80% top/auto 46% no-repeat;background-color:#100d0b;justify-content:end;padding-bottom:38px}.topics{max-width:100%}.iris{width:62px;height:62px}.lab .row{gap:9px}.lab h3{font-size:26px}.channel{width:26px;height:26px}}
 @media(max-aspect-ratio:1/1){#studio h1{width:91vw;top:15%}#studio .portrait{bottom:auto;top:calc(15% + 15vw)}}
 @media(prefers-reduced-motion:reduce){#studio{position:relative}.work{opacity:1;transform:none}#author .copy{transform:none}}
@@ -106,7 +106,7 @@ h1 span{-webkit-mask:url(gold.png) center/100% 100% no-repeat;mask:url(gold.png)
 /* Keep the subject and the text in separate areas of the frame. */
 @media(min-width:701px){
  #author{background:#0d0d0d;padding:6vw 5vw 6vw 0;min-height:max(56vw,620px)}
- #author:before{right:12%;background:linear-gradient(90deg,transparent 46%,#0d0d0d8c 57%,#0d0d0d 76%),url(behind.png) 38% 20%/cover;transform-origin:32% 30%;mask-image:linear-gradient(90deg,#000 76%,transparent 99%)}
+ #author:before{right:12%;background:linear-gradient(90deg,transparent 46%,#0d0d0d8c 57%,#0d0d0d 76%),url(behind.webp) 38% 20%/cover;transform-origin:32% 30%;mask-image:linear-gradient(90deg,#000 76%,transparent 99%)}
  #author .copy{width:37.5%;padding:0;transform:translateY(calc((.5 - var(--pan))*32px))}
  #author .copy h2{font-size:clamp(48px,5.75vw,110px);margin:1.55rem 0 1.8rem}
  #author .copy p{font-size:clamp(14px,1.14vw,21px);line-height:1.68;color:#dbd4cc}
@@ -119,7 +119,7 @@ h1 span{-webkit-mask:url(gold.png) center/100% 100% no-repeat;mask:url(gold.png)
  #studio .portrait{width:min(108vw,116vh)}
  #works,#color,#how{min-height:min(100svh,105vw);display:flex;justify-content:center;flex-direction:column}
  #author{min-height:max(650px,min(100svh,105vw))}
- #author:before{right:34%;background-position:0 0,32% 25%;background-size:100% 100%,auto 100%;background-image:linear-gradient(90deg,transparent 59%,#0d0d0d 99%),url(behind.png);mask-image:linear-gradient(90deg,black 68%,transparent)}
+ #author:before{right:34%;background-position:0 0,32% 25%;background-size:100% 100%,auto 100%;background-image:linear-gradient(90deg,transparent 59%,#0d0d0d 99%),url(behind.webp);mask-image:linear-gradient(90deg,black 68%,transparent)}
  #contact{min-height:min(100svh,105vw)}
  #author .copy{width:38%}
  #author .copy h2{font-size:5.8vw}

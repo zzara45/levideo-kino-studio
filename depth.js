@@ -66,10 +66,10 @@ const sections=['studio','works','author','color','how','contact'].map(id=>docum
 const height=()=>document.documentElement.clientHeight
 function stopTour(){
  if(!touring)return
- touring=false;stopButton.hidden=true;document.documentElement.classList.remove('touring');needsUpdate=true
+ hero.classList.remove('showing');touring=false;stopButton.hidden=true;document.documentElement.classList.remove('touring');needsUpdate=true
 }
 function startTour(){
- touring=true;update();scene=-1;started=performance.now();autoselect=0;stopButton.hidden=false
+ hero.classList.add('showing');touring=true;update();scene=-1;started=performance.now();autoselect=0;stopButton.hidden=false
  document.documentElement.classList.add('touring');scrollTo({top:0,behavior:'instant'})
  choose('fashion');step(0)
 }
@@ -113,7 +113,13 @@ if('IntersectionObserver' in window){
  },{threshold:.18})
  sections.slice(1).forEach(el=>observer.observe(el))
 }
-if(location.hash==='#show')window.addEventListener('load',startTour,{once:true})
+hero.shadowRoot.querySelector('#auto').onclick=startTour
+if(location.hash==='#show'){
+ let pending=true
+ const cancel=()=>{pending=false}
+ for(const evt of ['pointerdown','wheel','keydown','touchstart'])addEventListener(evt,cancel,{once:true,passive:true})
+ hero.shadowRoot.querySelector('#man').decode().catch(()=>{}).then(()=>{if(pending&&!touring)startTour()})
+}
 
 
 const copy=q('#author .copy'),invitation=q('.invitation')
