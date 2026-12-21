@@ -421,22 +421,22 @@ nav a{font-size:clamp(11px,.88vw,16px);font-weight:750;color:#230f0e;padding:.8e
 }
 section{background-color:#201c18;height:100vh;height:100dvh}
 @media(max-width:700px){section{background-image:linear-gradient(0deg,#0b0908a6,transparent 28%,transparent 80%,#06050480),linear-gradient(90deg,transparent 59%,#0e0b0970 84%,#100c0966),url(loft-small.webp)}}
-@keyframes pendulum{0%{rotate:-8deg}50%{rotate:-11deg}100%{rotate:-8deg}}
-@keyframes swivel{0%,100%{transform:perspective(520px) rotateY(-14deg) rotate(5deg)}50%{transform:perspective(520px) rotateY(12deg) rotate(-2deg)}}
+@keyframes pendulum{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+@keyframes swivel{0%,100%{transform:perspective(520px) rotateY(-9deg)}50%{transform:perspective(520px) rotateY(9deg)}}
 @media (max-aspect-ratio:7/10){
  section{background-position:center,center,13% top;background-repeat:no-repeat;background-size:cover,cover,auto 78%}
  nav{inset:3% 4.8% auto;gap:6px}
- nav b{margin-left:7%;font-size:clamp(17px,4.9vw,24px)}
- nav button{font-size:clamp(10px,2.7vw,15px);padding:.8em .83em}
- #title{width:83%;left:15%;top:12.6%;filter:drop-shadow(2px 6px 5px #000b)}
- .letters{justify-content:space-between;gap:0}
- .letters img{width:19%;height:auto}
- .letters img:nth-child(2){margin-right:18vw}
- #man{left:55.5%;top:12.3%;height:min(83dvh,159vw);bottom:auto;mask-image:linear-gradient(black 68%,transparent 100%)}
- #pass{left:4.1%;top:-2%;font-size:2.02vw;rotate:-11deg;animation:pendulum 4.6s ease-in-out infinite;filter:drop-shadow(4px 8px 5px #10070187)}
+ nav b{margin-left:15%;font-size:clamp(16px,4.8vw,24px)}
+ nav button{font-size:clamp(10px,2.7vw,15px);padding:.8em .75em}
+ #title{width:78%;left:18%;top:11.5%;filter:drop-shadow(2px 6px 5px #000b)}
+ .letters{justify-content:center;gap:1vw}
+ .letters img{width:auto;height:21.4vw;flex:none}
+ .letters img:nth-child(2){margin-right:0}
+ #man{left:54%;top:calc(11.5% + 10vw);height:min(80dvh,156vw);bottom:auto;mask-image:linear-gradient(black 68%,transparent 100%)}
+ #pass{left:13.6%;top:-2%;font-size:1.98vw;rotate:0deg;animation:pendulum 4.6s ease-in-out infinite;filter:drop-shadow(4px 8px 5px #10070187)}
  #pass:hover{animation-play-state:running}
  #pass .case{transform-origin:50% 5%;animation:swivel 4.6s ease-in-out infinite}
- .paper strong{font-size:1.04em;white-space:nowrap}.tape{height:28dvh;width:1.28em}
+ .paper strong{font-size:1.04em;white-space:nowrap}.tape{height:28dvh;width:1.4em}
  #info{background:linear-gradient(transparent,#100d0bce 42%,#100d0b 78%);padding:10dvh 5% 3dvh}
  .motto{font-size:clamp(9px,2.55vw,13px);margin-bottom:.75em}
  #info h2{font-size:min(8.7vw,4.8dvh);line-height:1.03;margin-bottom:.2em}
@@ -444,10 +444,15 @@ section{background-color:#201c18;height:100vh;height:100dvh}
  #films,#auto{font-size:clamp(12px,3.38vw,16px);height:3.6em}
  #auto{border-color:#f6dfbd80}
 }
-@media (max-aspect-ratio: 46/100){#man{top:12.3%;height:min(82dvh,174vw)}#info{padding-top:14dvh}}
+
+@media (max-aspect-ratio: 46/100){#man{height:min(81dvh,176vw)}#info{padding-top:14dvh}}
 @media (prefers-reduced-motion:reduce){#pass,#pass .case{animation:none!important}}
-@media (max-aspect-ratio:7/10) and (min-aspect-ratio:59/100){#pass{left:5.7%}}
-@media (max-aspect-ratio:44/100){#pass{left:3%;animation-duration:5.2s}#title{left:16%;width:82%}}
+
+@media (max-aspect-ratio:7/10) and (max-width:355px){
+ nav{gap:4px;right:3.7%}
+ nav b{font-size:14px;white-space:nowrap;margin-left:14%}
+ nav button{padding:.75em .55em;font-size:9.5px;white-space:nowrap}
+}
 
 </style><div class="rail"><section><div id="title"><div class="letters" role="img" aria-label="Кино"><img src="kino-k.webp" alt=""><img src="kino-i.webp" alt=""><img src="kino-n.webp" alt=""><img src="kino-o.webp" alt=""></div></div>
 <picture style="display:contents"><source media="(max-width:700px)" srcset="levon-small.webp"><img id="man" fetchpriority="high" style="aspect-ratio:2/3" src="levon.webp" alt="Левон Бенклян с камерой"></picture>
