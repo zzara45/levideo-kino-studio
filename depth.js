@@ -4,21 +4,29 @@ const clamp=v=>Math.min(1,Math.max(0,v)),smooth=t=>clamp(t)**2*(3-2*clamp(t))
 let pointerX=0,pointerY=0,X=0,Y=0
 hero.onpointermove=ev=>{pointerX=ev.clientX/innerWidth*2-1;pointerY=ev.clientY/innerHeight*2-1}
 hero.onpointerleave=()=>{pointerX=pointerY=0}
-function move(ms){
- let speed=reduce.matches?0:1,T=ms/1000*speed
+let touring=false;function move(ms){
+ let speed=reduce.matches&&!touring?0:1,T=ms/1000*speed
  X+=(pointerX-X)*.09;Y+=(pointerY-Y)*.09
  let r=works.getBoundingClientRect(),ar=author.getBoundingClientRect()
- const x=(X+.51*Math.sin(T*.94))*speed,y=(Y+.35*Math.cos(T*.82))*speed
- if(r.top>-50){
+ const x=(X+.82*Math.sin(T*.94))*speed,y=(Y+.52*Math.cos(T*.82))*speed
+ if(r.top>-50||!hero.style.getPropertyValue("--x")){
  hero.style.setProperty('--x',x.toFixed(3));hero.style.setProperty('--y',y.toFixed(3))
  hero.style.setProperty('--s',speed*smooth(1-r.top/hero.clientHeight))
  }
  works.style.setProperty('--shift',clamp(r.top/innerHeight))
- if(r.bottom>0&&r.top<innerHeight*1.3)cards.forEach((card,i)=>{card.style.setProperty('--dir',i-1.5);card.style.setProperty('--lag',speed*smooth((r.top/innerHeight-.18+i*.052)/.7))})
+ if(r.bottom>0&&r.top<innerHeight*1.3)cards.forEach((card,i)=>{card.style.setProperty('--dir',i-1.5);card.style.setProperty('--lag',speed*smooth((r.top/innerHeight-.13+i*.058)/.68))})
  author.style.setProperty('--pan',speed*clamp((innerHeight-ar.top)/(innerHeight+ar.height)))
 }
-function live(t){move(t);requestAnimationFrame(live)}
-move(0);if(!location.search.includes('record')){if(!reduce.matches)requestAnimationFrame(live);else addEventListener('scroll',()=>move(0))}
+
+function live(t){
+ if(touring)runTour(t)
+ if(works.getBoundingClientRect().top>-80||touring||needsUpdate){move(t);needsUpdate=false}
+ requestAnimationFrame(live)
+}
+let needsUpdate=true
+for(const event of ['scroll','resize','pageshow'])addEventListener(event,()=>needsUpdate=true,{passive:true})
+reduce.addEventListener('change',()=>needsUpdate=true)
+move(0);requestAnimationFrame(live)
 const captions={love:'Тёплый свет объединяет лица и старый город. В тени остаются детали, которые могли бы отвлечь от улыбки.',fashion:'В этом кадре свет скользит по лицу и серьге. Фон остаётся в тени, и взгляд задерживается на героине.',concert:'Холодные лучи прорезают темноту зала. По силуэтам зрителей у нижней границы кадра чувствуется масштаб сцены.',perfume:'Узкий светлый контур отделяет тёмное стекло от фона. Так можно показать форму флакона и сохранить глубину чёрного.'}
 const colors=['#ed9479','#9bc9ad','#91acf1'];let active='fashion',shown=[true,true,true]
 function plot(key,series){
@@ -60,4 +68,57 @@ document.querySelectorAll('.draft').forEach(el=>el.onclick=()=>{
  ta.value=previous[topic]??'Левон, здравствуйте! Хочу обсудить съёмку.'+(topic===4?'':' Мне близко направление «'+labels[topic]+'».')+'\n\n'+questions[topic]+' — \nДата, если известна — \nГде покажем фильм — '
  q('#copy').textContent='Скопировать текст';q('#brief h3').textContent=labels[topic];b.showModal()
 })
+
+
+const button=q('#tour'),stopButton=q('#stop')
+let started=0,scene=-1,autoselect=0
+const sections=['studio','works','author','color','how','contact'].map(id=>document.getElementById(id))
+const height=()=>document.documentElement.clientHeight
+function stopTour(){
+ if(!touring)return
+ touring=false;stopButton.hidden=true;document.documentElement.classList.remove('touring')
+ pointerX=pointerY=0;needsUpdate=true;cards.forEach(c=>c.querySelector('video').pause())
+}
+function startTour(){
+ touring=true;scene=-1;started=performance.now();autoselect=0;stopButton.hidden=false
+ document.documentElement.classList.add('touring');scrollTo({top:0,behavior:'instant'})
+ choose('fashion');step(0)
+}
+button.onclick=startTour;stopButton.onclick=stopTour
+for(let event of ['touchstart','wheel','pointerdown','keydown'])addEventListener(event,e=>{if(e.target!==button&&e.target!==stopButton)stopTour()},{passive:true,capture:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTour()})
+function runTour(now){
+ const t=(now-started)/1000
+ const mobile=innerWidth<=700, factor=mobile?1.38:1
+ let elapsed=t/factor
+ const starts=[0,2.7,6.6,10.3,15.7,21.2]
+ let n=starts.reduce((a,x,i)=>elapsed>=x?i:a,0)
+ let local=elapsed-starts[n]
+ const pos=i=>sections[i].getBoundingClientRect().top+scrollY
+ let target=pos(n),extra=Math.max(0,sections[n].offsetHeight-height())
+ const prev=n?pos(n-1)+Math.max(0,sections[n-1].offsetHeight-height()):0
+ let y=prev+(target-prev)*smooth(local/1.48)+extra*smooth((local-1.6)/((starts[n+1]||26)-starts[n]-2))
+ scrollTo({top:Math.round(y),behavior:'instant'})
+ if(!n){pointerX=Math.sin(t*2.35)*.8;pointerY=Math.cos(t*1.6)*.52}
+ if(n!==scene){
+  scene=n;autoselect=0
+  cards.forEach((card,i)=>{const clip=card.querySelector('video');if(n===1&&i===1)clip.play().catch(()=>{});else clip.pause()})
+ }
+ if(n===3&&local>=2.5+autoselect*1.35&&autoselect<2)choose(['concert','love'][autoselect++])
+ if(n===4&&local>=2.3+autoselect*1.05&&autoselect<3)step(++autoselect)
+ if(n===5&&local>2.25&&!autoselect){autoselect++;q('.iris svg').animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:950})}
+ if(elapsed>=26)stopTour()
+}
+if('IntersectionObserver' in window){
+ let observer=new IntersectionObserver(entries=>{
+  for(let {target,isIntersecting} of entries){
+   if(!isIntersecting||reduce.matches)continue
+   target.classList.add('playing')
+   if(target.id==='color')plot('lum',[tones[active].lum]),plot('rgb',tones[active].rgb)
+   for(let el of target.querySelectorAll('.head h2,.copy h2,.meta,.iris')){el.classList.remove('appears');void el.offsetWidth;el.classList.add('appears')}
+  }
+ },{threshold:.18})
+ sections.slice(1).forEach(el=>observer.observe(el))
+}
+if(location.hash==='#show')window.addEventListener('load',startTour,{once:true})
 
