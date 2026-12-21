@@ -1,10 +1,5 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), hero=q('#studio'),stage=q('#stage'),title=q('h1'),works=q('#works'),author=q('#author'),cards=[...document.querySelectorAll('.work')]
-for(let i=24;i>0;i-=4){const plate=document.createElement('i');plate.style.transform='translate3d('+i*.23+'px,'+i*.31+'px,-'+i+'px)';title.insertBefore(plate,title.querySelector('img'))}
 const clamp=v=>Math.min(1,Math.max(0,v)),smooth=t=>clamp(t)**2*(3-2*clamp(t))
-let pointerX=0,pointerY=0,X=0,Y=0
-hero.onpointermove=ev=>{pointerX=ev.clientX/innerWidth*2-1;pointerY=ev.clientY/innerHeight*2-1}
-hero.onpointerleave=()=>{pointerX=pointerY=0}
-
 let touring=false,needsUpdate=true,heroVisible=true,raf=0,lastPaint=0
 function schedule(){if(!raf)raf=requestAnimationFrame(live)}
 function update(){needsUpdate=true;schedule()}
@@ -25,13 +20,7 @@ function live(t){
   if(ar.bottom>0&&ar.top<innerHeight)author.style.setProperty('--pan',motion?clamp((innerHeight-ar.top)/(innerHeight+ar.height)):0)
   develop()
  }
- if(heroVisible&&motion&&t-lastPaint>=30){
-  lastPaint=t
-  X+=(pointerX-X)*.18;Y+=(pointerY-Y)*.18
-  hero.style.setProperty('--x',(X+.82*Math.sin(t*.00094)).toFixed(3))
-  hero.style.setProperty('--y',(Y+.52*Math.cos(t*.00082)).toFixed(3))
- }
- if(touring||(heroVisible&&motion&&!document.hidden))schedule()
+ if(touring)schedule()
 }
 for(const event of ['scroll','resize','pageshow','visibilitychange'])addEventListener(event,update,{passive:true})
 reduce.addEventListener('change',update)
