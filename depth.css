@@ -266,3 +266,26 @@ html:has(#player[open]){overflow:hidden}
  #studio .intro p{font-size:clamp(10px,1.5vw,13px);margin-top:5px}
  #studio .actions{font-size:12px;gap:2px}.actions .cta{padding:10px;gap:9px}
 }
+
+/* Studio plate and transparent, pre-rendered cinema camera. */
+#contact::before{
+ background:linear-gradient(90deg,#100f0e90,transparent 71%),url(turn/studio.webp) 62% center/cover;
+ mask-image:linear-gradient(transparent,#000 22%,#000 81%,transparent);
+ transform:none;opacity:1
+}
+#contact .camera-turn{
+ position:absolute;z-index:-1;pointer-events:none;
+ top:50%;left:74%;width:51%;transform:translate(-50%,-50%);
+ aspect-ratio:16/15;mask-image:linear-gradient(#000 84%,transparent 100%)
+}
+#contact .camera-turn canvas,#contact .camera-turn picture,#contact .camera-turn img{width:100%;height:100%;display:block}
+#contact .camera-turn canvas{position:absolute;inset:0}
+#contact .camera-turn.ready picture{visibility:hidden}
+@media(min-width:701px) and (max-width:1000px){
+ #contact .camera-turn{left:76%;width:52%}
+}
+@media(max-width:700px){
+ #contact::before{height:94vw;background-position:87% center;mask-image:linear-gradient(transparent,#000 25%,#000 63%,transparent)}
+ #contact .camera-turn{left:50%;top:0;width:95%;transform:translateX(-50%);mask-image:linear-gradient(#000 78%,transparent 94%)}
+ #contact{padding-top:83vw}
+}

@@ -16,7 +16,7 @@ small,.meta{font-size:.81em;letter-spacing:.03em}.meta{display:block;color:var(-
 @media(max-aspect-ratio:1/1){#studio{max-height:none;min-height:690px}h1{font-size:31vw;top:15%}.portrait{width:min(160vw,105vh);bottom:auto;top:calc(15% + 17vw)}.intro{flex-direction:column;align-items:start;background:linear-gradient(transparent,#100d0ae8 35%);padding-top:120px}.intro p{margin-top:6px}.intro h2{font-size:40px}}
 @media(max-width:580px){nav{font-size:13px}.work small{font-size:12px}.work strong{font-size:25px}.work video{aspect-ratio:.69}.still:after{width:32px;height:32px;left:8px;bottom:8px}.grid{gap:26px 13px}#contact{background:linear-gradient(transparent,#080504 58%),url(camera.png) 80% top/auto 58% no-repeat;background-color:#080504;justify-content:end;min-height:690px}#contact p{padding:0;background:none;margin:1.4em 0}footer{flex-wrap:wrap}dialog .row{flex-wrap:wrap}#brief{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><link href="depth.css?v=6" rel="stylesheet">
+</style><link href="depth.css?v=9" rel="stylesheet">
 <style>
 @font-face{font-family:c;src:url(display.ttf);font-display:swap}
 #stage #works{position:absolute;bottom:0;left:0;width:1px;height:100dvh;min-height:0;padding:0;pointer-events:none;background:none}
@@ -139,7 +139,7 @@ nav a{font-size:clamp(11px,.88vw,16px);font-weight:750;color:#230f0e;padding:.8e
 <section id="color"><div class="row head"><h2>Свет и цвет</h2><p id="caption" aria-live="polite"></p></div><div class="lab"><figure><div class="monitor"><img id="shot" src="fashion.jpg" alt="Кадр из проекта"></div><figcaption aria-label="Оттенки кадра"></figcaption><div class="strip"></div></figure>
 <div><h3>Распределение света</h3><div id="lum"></div><div class="row axis"><span>Тени</span><span>Полутона</span><span>Свет</span></div><div class="row"><h3>Цвет в кадре</h3><div class="channels"></div></div><div id="rgb"></div><div class="row axis"><span>Левый край</span><span>Правый край</span></div><p class="hint">Меняйте кадры и включайте каналы R, G, B, чтобы сравнить оттенки.</p></div></div></section>
 <section id="how"><div class="row head"><h2>От идеи до фильма</h2><a class="line" href="#contact">Обсудить сроки и стоимость ↗</a></div><div class="timeline" role="tablist" aria-label="Этапы съёмки"></div><div id="step" role="tabpanel" aria-live="polite"></div></section>
-<section id="contact"><div class="invitation"><span class="meta">Левон Бенклян</span><h2>Что будем<br>снимать?</h2><p>Выберите направление съёмки. Я подскажу, с чего начать.</p><div class="topics"></div><button class="draft"><span class="iris" aria-hidden="true"><svg viewBox="0 0 100 100"></svg><b>↗</b></span><span>Обсудить съёмку<small>Открыть черновик</small></span></button></div></section>
+<section id="contact"><div class="camera-turn" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="turn/m32.webp"><img loading="lazy" decoding="async" src="turn/d32.webp" width="864" height="810" alt=""></picture><canvas width="864" height="810"></canvas></div><div class="invitation"><span class="meta">Левон Бенклян</span><h2>Что будем<br>снимать?</h2><p>Выберите направление съёмки. Я подскажу, с чего начать.</p><div class="topics"></div><button class="draft"><span class="iris" aria-hidden="true"><svg viewBox="0 0 100 100"></svg><b>↗</b></span><span>Обсудить съёмку<small>Открыть черновик</small></span></button></div></section>
 </main><button id="stop" hidden>Ⅱ &nbsp; Остановить показ</button><footer><a class="logo" href="#studio">LEVIDEO.FILM</a><a href="#works">Работы</a><a href="#author">Обо мне</a><a href="#color">Свет и цвет</a><a href="#how">Этапы</a><a href="#contact">Контакты</a><button id="tour">Автопоказ</button><a href="#studio">Наверх ↑</a></footer>
 
 <dialog id="brief"><div class="row"><h3>Ваша идея</h3><button class="close" aria-label="Закрыть">×</button></div><textarea aria-label="Текст сообщения"></textarea><button class="cta" id="copy">Скопировать текст</button><small>В демоверсии сообщение остаётся у вас. Отправка отключена.</small></dialog>
@@ -148,4 +148,4 @@ const q=s=>document.querySelector(s),b=q('#brief'),ta=q('textarea')
 const data=[['love','Истории пар'],['fashion','Мода'],['concert','Концерты'],['perfume','Предметная съёмка']]
 q('#brief .close').onclick=()=>b.close()
 q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);q('#copy').textContent='Текст скопирован'}catch{ta.select();q('#copy').textContent='Скопируйте выделенный текст'}}
-</script><script src="tones.js"></script><script src="depth.js?v=8"></script></html>
+</script><script src="tones.js"></script><script src="depth.js?v=9"></script></html>

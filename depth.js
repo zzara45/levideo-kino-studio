@@ -159,12 +159,73 @@ if('IntersectionObserver' in window){
 
 
 const contact=q('#contact'),how=q('#how')
+// Frames are sampled from a 3D pan (desktop) or downward tilt (phone).
+const cameraLayer=q('.camera-turn'), surface=q('.camera-turn canvas')
+const narrow=matchMedia('(max-width:700px)')
+const ctx=surface.getContext('2d')
+let loadedSet='',frames=[],drawn=-1,target=0,angle=0,tick=0,lastTime=0
+function paintCamera(){
+ let best=-1, distance=Infinity
+ frames.forEach((frame,i)=>{
+   const delta=Math.abs(i-angle)
+   if(frame && delta<distance){best=i;distance=delta}
+ })
+ if(best<0||best===drawn)return
+ ctx.clearRect(0,0,surface.width,surface.height)
+ ctx.drawImage(frames[best],0,0,surface.width,surface.height)
+ drawn=best
+ cameraLayer.classList.add('ready')
+}
+function panCamera(time){
+ tick=0
+ const dt=lastTime?Math.min(time-lastTime,50):16
+ lastTime=time
+ angle+=(target-angle)*(1-Math.exp(-dt/85))
+ if(Math.abs(target-angle)<.08)angle=target
+ paintCamera()
+ if(angle!==target)tick=requestAnimationFrame(panCamera)
+ else lastTime=0
+}
+function prepareCamera(){
+ const prefix=narrow.matches?'m':'d'
+ if(!ctx||prefix===loadedSet)return
+ loadedSet=prefix
+ const group=frames=[]
+ drawn=-1
+ cameraLayer.classList.remove('ready')
+ const order=[0,32]
+ for(let step=16;step>=1;step/=2)for(let i=step;i<32;i+=2*step)order.push(i)
+ async function loadFrame(){
+   while(order.length&&group===frames){
+     const n=order.shift(),img=new Image()
+     img.decoding='async'
+     img.src='turn/'+prefix+n+'.webp'
+     try{await img.decode()}catch{continue}
+     if(group!==frames)return
+     group[n]=img;paintCamera()
+   }
+ }
+ for(let i=0;i<3;i++)loadFrame()
+}
+function followCamera(y){
+ if(reduce.matches||!ctx){
+   cancelAnimationFrame(tick);tick=0;loadedSet='';frames=[];drawn=-1
+   cameraLayer.classList.remove('ready');return
+ }
+ prepareCamera()
+ const vh=innerHeight
+ const center=cameraLayer.offsetTop+(narrow.matches?cameraLayer.offsetHeight/2:0)
+ const end=Math.max(vh-contact.offsetHeight,Math.min(vh*.25,Math.max(0,vh*.42-center)))
+ const start=Math.max(end+vh*.39,vh*.97-center)
+ target=32*smooth((start-y)/(start-end))
+ if(!tick&&angle!==target)tick=requestAnimationFrame(panCamera)
+}
+
+
 function develop(){
  const y=contact.getBoundingClientRect().top
  if(y>innerHeight*2.7)return
- const k=reduce.matches?1:smooth((innerHeight-y)/(.69*innerHeight))
- contact.style.setProperty('--develop',(.15+.85*k).toFixed(3))
- contact.style.setProperty('--zoom',(1.1-.1*k).toFixed(3))
+ followCamera(y)
  const light=reduce.matches?.6:clamp(1-how.getBoundingClientRect().top/innerHeight)
  how.style.setProperty('--light',(25+light*53)+'%')
 }
