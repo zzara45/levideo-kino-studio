@@ -1,5 +1,5 @@
 #stage{position:relative;isolation:isolate}#studio{background:#151312;position:relative;top:0;perspective:1300px;isolation:isolate}
-.wall{position:absolute;inset:-4%;background:linear-gradient(#0003,transparent 45%,#090806bb),url(loft.png) center/cover;transform:translate3d(calc(var(--x)*-9px),calc(var(--y)*-6px),0) }
+.wall{position:absolute;inset:-4%;background:linear-gradient(#0003,transparent 45%,#090806bb),url(loft.webp) center/cover;transform:translate3d(calc(var(--x)*-9px),calc(var(--y)*-6px),0) }
 #studio h1{width:min(72vw,125svh);left:50%;top:13%;aspect-ratio:1920/474;transform-style:preserve-3d;transform:translateX(-50%)  rotateX(calc(5deg - var(--y)*8deg)) rotateY(calc(-6deg + var(--x)*11deg)) ;animation:none}
 h1 i,h1 img,h1 span{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 h1 i{background:url(edge.png) center/100% 100%}
