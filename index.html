@@ -3,7 +3,7 @@
 @font-face{font-family:G;src:url(display.ttf)}@font-face{font-family:M;src:url(manrope.ttf);font-weight:200 800}
 :root{--ink:#191816;--ivory:#eee7db;--sand:#efd4ac;--pad:5vw;scroll-behavior:smooth;color-scheme:dark}*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{background:var(--ink);color:var(--ivory);font:500 clamp(15px,1.22vw,21px)/1.55 M,Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,textarea{font:inherit}button{border:none;background:none;padding:0}a:hover,button:hover{color:var(--sand)}:focus-visible{outline:2px solid #d39253;outline-offset:5px}
 section{position:relative;padding:7vw var(--pad)}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:22px}nav{position:absolute;top:0;left:0;right:0;z-index:5;padding:26px var(--pad);background:linear-gradient(#0008,transparent);font-size:.91em}nav div{display:flex;gap:3vw}.logo{font-weight:800;letter-spacing:-.05em;font-size:1.28em}.line{border-bottom:1px solid;padding-bottom:4px}
-#studio{height:100svh;min-height:53vw;max-height:78vw;background:linear-gradient(transparent 45%,#090806a3),url(loft.png) center/cover;overflow:hidden;padding:0}
+#studio{height:100svh;min-height:0;max-height:none;background:linear-gradient(transparent 45%,#090806a3),url(loft.png) center/cover;overflow:hidden;padding:0}
 h1,h2,h3,.big{font:400 7.2vw/.95 G,Georgia,serif;letter-spacing:-.045em;text-wrap:balance}h1{text-align:center;font-size:min(25vw,43vh);letter-spacing:-.035em;position:absolute;top:11%;width:100%;animation:show 1s both}.portrait{position:absolute;bottom:-3%;width:min(68vw,116vh);left:50%;transform:translateX(-50%);animation:show 1.15s both}
 @keyframes show{from{opacity:0;translate:0 28px}}
 .intro{position:absolute;inset:auto var(--pad) 6%;align-items:end}.intro h2{font-size:3.65vw}.intro p{margin-top:12px;font-size:1.15vw;line-height:1.5}.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:2.5em;background:var(--sand);color:#171410;padding:1.12em 1.4em;font-size:.95em;font-weight:650;transition:background .25s}.cta:hover{background:#fff;color:#16120f}.cta:after{content:'↗';font:1.3em Arial}
@@ -16,7 +16,7 @@ small,.meta{font-size:.81em;letter-spacing:.03em}.meta{display:block;color:var(-
 @media(max-aspect-ratio:1/1){#studio{max-height:none;min-height:690px}h1{font-size:31vw;top:15%}.portrait{width:min(160vw,105vh);bottom:auto;top:calc(15% + 17vw)}.intro{flex-direction:column;align-items:start;background:linear-gradient(transparent,#100d0ae8 35%);padding-top:120px}.intro p{margin-top:6px}.intro h2{font-size:40px}}
 @media(max-width:580px){nav{font-size:13px}.work small{font-size:12px}.work strong{font-size:25px}.work video{aspect-ratio:.69}.still:after{width:32px;height:32px;left:8px;bottom:8px}.grid{gap:26px 13px}#contact{background:linear-gradient(transparent,#080504 58%),url(camera.png) 80% top/auto 58% no-repeat;background-color:#080504;justify-content:end;min-height:690px}#contact p{padding:0;background:none;margin:1.4em 0}footer{flex-wrap:wrap}dialog .row{flex-wrap:wrap}#brief{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><link href="depth.css?v=5" rel="stylesheet"><nav><a class="logo" href="#studio">LEVIDEO.FILM</a><div><a href="#works">Работы</a><a href="#author">Обо мне</a><a href="#how">Как я работаю</a></div><a class="line" href="#contact">Обсудить съёмку ↗</a></nav>
+</style><link href="depth.css?v=6" rel="stylesheet"><nav><a class="logo" href="#studio">LEVIDEO.FILM</a><div><a href="#works">Работы</a><a href="#author">Обо мне</a><a href="#how">Как я работаю</a></div><a class="line" href="#contact">Обсудить съёмку ↗</a></nav>
 <main>
 <div id="stage"><section id="studio"><div class="wall"></div><h1 aria-label="Кино"><img src="gold.png" alt="КИНО"><span></span></h1><img fetchpriority="high" class="portrait" src="levon-hero-v8.webp" alt="Левон с камерой"><div class="row intro"><div><h2>Левон Бенклян</h2><p>Снимаю и монтирую фильмы<br>о людях, брендах и событиях.</p></div><div class="actions"><a class="cta" href="#works">Смотреть работы</a><button id="tour">▶ &nbsp; Смотреть автопоказ</button></div></div></section>
 <section id="works">
@@ -44,4 +44,4 @@ for(const [id,title,sub] of data){
 }
 q('#brief .close').onclick=()=>b.close()
 q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);q('#copy').textContent='Текст скопирован'}catch{ta.select();q('#copy').textContent='Скопируйте выделенный текст'}}
-</script><script src="tones.js"></script><script src="depth.js?v=5"></script></html>
+</script><script src="tones.js"></script><script src="depth.js?v=6"></script></html>

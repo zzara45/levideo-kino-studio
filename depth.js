@@ -1,32 +1,41 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), hero=q('#studio'),stage=q('#stage'),title=q('h1'),works=q('#works'),author=q('#author'),cards=[...document.querySelectorAll('.work')]
-for(let i=24;i>0;i--){const plate=document.createElement('i');plate.style.transform='translate3d('+i*.23+'px,'+i*.31+'px,-'+i+'px)';title.insertBefore(plate,title.querySelector('img'))}
+for(let i=24;i>0;i-=4){const plate=document.createElement('i');plate.style.transform='translate3d('+i*.23+'px,'+i*.31+'px,-'+i+'px)';title.insertBefore(plate,title.querySelector('img'))}
 const clamp=v=>Math.min(1,Math.max(0,v)),smooth=t=>clamp(t)**2*(3-2*clamp(t))
 let pointerX=0,pointerY=0,X=0,Y=0
 hero.onpointermove=ev=>{pointerX=ev.clientX/innerWidth*2-1;pointerY=ev.clientY/innerHeight*2-1}
 hero.onpointerleave=()=>{pointerX=pointerY=0}
-let touring=false;function move(ms){
- let speed=reduce.matches&&!touring?0:1,T=ms/1000*speed
- X+=(pointerX-X)*.09;Y+=(pointerY-Y)*.09
- let r=works.getBoundingClientRect(),ar=author.getBoundingClientRect()
- const x=(X+.82*Math.sin(T*.94))*speed,y=(Y+.52*Math.cos(T*.82))*speed
- if(r.top>-50||!hero.style.getPropertyValue("--x")){
- hero.style.setProperty('--x',x.toFixed(3));hero.style.setProperty('--y',y.toFixed(3))
- hero.style.setProperty('--s',speed*smooth(1-r.top/hero.clientHeight))
- }
 
- if(r.bottom>0&&r.top<innerHeight*1.3)cards.forEach((card,i)=>{card.style.setProperty('--dir',i-1.5);card.style.setProperty('--lag',speed*smooth((r.top/innerHeight-.13+i*.058)/.68))})
- author.style.setProperty('--pan',speed*clamp((innerHeight-ar.top)/(innerHeight+ar.height)))
-}
-
+let touring=false,needsUpdate=true,heroVisible=true,raf=0,lastPaint=0
+function schedule(){if(!raf)raf=requestAnimationFrame(live)}
+function update(){needsUpdate=true;schedule()}
 function live(t){
+ raf=0
  if(touring)runTour(t)
- if(works.getBoundingClientRect().top>-80||touring||needsUpdate){move(t);needsUpdate=false}
- requestAnimationFrame(live)
+ const motion=!reduce.matches||touring
+ if(needsUpdate){
+  needsUpdate=false
+  const r=works.getBoundingClientRect(),ar=author.getBoundingClientRect()
+  heroVisible=hero.getBoundingClientRect().bottom>0
+  hero.classList.toggle('outside',!heroVisible)
+  q('.reel').classList.toggle('outside',r.top>innerHeight||r.top< -innerWidth*.22)
+  if(r.bottom>0&&r.top<innerHeight*1.3)cards.forEach((card,i)=>{
+   card.style.setProperty('--dir',i-1.5)
+   card.style.setProperty('--lag',motion?smooth((r.top/innerHeight-.13+i*.058)/.68):0)
+  })
+  if(ar.bottom>0&&ar.top<innerHeight)author.style.setProperty('--pan',motion?clamp((innerHeight-ar.top)/(innerHeight+ar.height)):0)
+  develop()
+ }
+ if(heroVisible&&motion&&t-lastPaint>=30){
+  lastPaint=t
+  X+=(pointerX-X)*.18;Y+=(pointerY-Y)*.18
+  hero.style.setProperty('--x',(X+.82*Math.sin(t*.00094)).toFixed(3))
+  hero.style.setProperty('--y',(Y+.52*Math.cos(t*.00082)).toFixed(3))
+ }
+ if(touring||(heroVisible&&motion&&!document.hidden))schedule()
 }
-let needsUpdate=true
-for(const event of ['scroll','resize','pageshow'])addEventListener(event,()=>needsUpdate=true,{passive:true})
-reduce.addEventListener('change',()=>needsUpdate=true)
-move(0);requestAnimationFrame(live)
+for(const event of ['scroll','resize','pageshow','visibilitychange'])addEventListener(event,update,{passive:true})
+reduce.addEventListener('change',update)
+schedule()
 const captions={love:'Тёплый свет объединяет лица и старый город. В тени остаются детали, которые могли бы отвлечь от улыбки.',fashion:'В этом кадре свет скользит по лицу и серьге. Фон остаётся в тени, и взгляд задерживается на героине.',concert:'Холодные лучи прорезают темноту зала. По силуэтам зрителей у нижней границы кадра чувствуется масштаб сцены.',perfume:'Узкий светлый контур отделяет тёмное стекло от фона. Так можно показать форму флакона и сохранить глубину чёрного.'}
 const colors=['#ed9479','#9bc9ad','#91acf1'];let active='fashion',shown=[true,true,true]
 function plot(key,series){
@@ -80,7 +89,7 @@ function stopTour(){
  pointerX=pointerY=0;needsUpdate=true;cards.forEach(c=>c.querySelector('video').pause())
 }
 function startTour(){
- touring=true;scene=-1;started=performance.now();autoselect=0;stopButton.hidden=false
+ touring=true;update();scene=-1;started=performance.now();autoselect=0;stopButton.hidden=false
  document.documentElement.classList.add('touring');scrollTo({top:0,behavior:'instant'})
  choose('fashion');step(0)
 }
@@ -193,15 +202,14 @@ if('IntersectionObserver' in window){
 const contact=q('#contact'),how=q('#how')
 function develop(){
  const y=contact.getBoundingClientRect().top
+ if(y>innerHeight*2.7)return
  const k=reduce.matches?1:smooth((innerHeight-y)/(.69*innerHeight))
  contact.style.setProperty('--develop',(.15+.85*k).toFixed(3))
  contact.style.setProperty('--zoom',(1.1-.1*k).toFixed(3))
  const light=reduce.matches?.6:clamp(1-how.getBoundingClientRect().top/innerHeight)
  how.style.setProperty('--light',(25+light*53)+'%')
 }
-develop()
-addEventListener('scroll',develop,{passive:true})
-addEventListener('resize',develop)
+update()
 
 
 const decks=[...p.querySelectorAll('video')],filmTrack=q('#filmTrack')
