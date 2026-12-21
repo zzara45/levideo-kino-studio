@@ -1,6 +1,6 @@
-const reduce=matchMedia('(prefers-reduced-motion: reduce)'), hero=q('#studio'),stage=q('#stage'),title=q('h1'),works=q('#works'),author=q('#author'),cards=[...document.querySelectorAll('.work')]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'), hero=q('#studio'), author=q('#author')
 const clamp=v=>Math.min(1,Math.max(0,v)),smooth=t=>clamp(t)**2*(3-2*clamp(t))
-let touring=false,needsUpdate=true,heroVisible=true,raf=0,lastPaint=0
+let touring=false,needsUpdate=true,raf=0
 function schedule(){if(!raf)raf=requestAnimationFrame(live)}
 function update(){needsUpdate=true;schedule()}
 function live(t){
@@ -9,14 +9,7 @@ function live(t){
  const motion=!reduce.matches||touring
  if(needsUpdate){
   needsUpdate=false
-  const r=works.getBoundingClientRect(),ar=author.getBoundingClientRect()
-  heroVisible=hero.getBoundingClientRect().bottom>0
-  hero.classList.toggle('outside',!heroVisible)
-  q('.reel').classList.toggle('outside',r.top>innerHeight||r.top< -innerWidth*.22)
-  if(r.bottom>0&&r.top<innerHeight*1.3)cards.forEach((card,i)=>{
-   card.style.setProperty('--dir',i-1.5)
-   card.style.setProperty('--lag',motion?smooth((r.top/innerHeight-.13+i*.058)/.68):0)
-  })
+  const ar=author.getBoundingClientRect()
   if(ar.bottom>0&&ar.top<innerHeight)author.style.setProperty('--pan',motion?clamp((innerHeight-ar.top)/(innerHeight+ar.height)):0)
   develop()
  }
@@ -62,7 +55,6 @@ labels.forEach((name,i)=>{let el=document.createElement('button');el.textContent
 setTopic(4)
 ta.oninput=()=>previous[topic]=ta.value
 document.querySelectorAll('.draft').forEach(el=>el.onclick=()=>{
- if(p.open){stopTour();setTopic(data.findIndex(row=>row[1]===p.querySelector('h3').textContent));p.close()}
  ta.value=previous[topic]??'Левон, здравствуйте! Хочу обсудить съёмку.'+(topic===4?'':' Мне близко направление «'+labels[topic]+'».')+'\n\n'+questions[topic]+' — \nДата, если известна — \nГде покажем фильм — '
  q('#copy').textContent='Скопировать текст';q('#brief h3').textContent=labels[topic];b.showModal()
 })
@@ -74,8 +66,7 @@ const sections=['studio','works','author','color','how','contact'].map(id=>docum
 const height=()=>document.documentElement.clientHeight
 function stopTour(){
  if(!touring)return
- if(p.open)q("#filmStop").hidden=true; touring=false;stopButton.hidden=true;document.documentElement.classList.remove('touring')
- pointerX=pointerY=0;needsUpdate=true;cards.forEach(c=>c.querySelector('video').pause())
+ touring=false;stopButton.hidden=true;document.documentElement.classList.remove('touring');needsUpdate=true
 }
 function startTour(){
  touring=true;update();scene=-1;started=performance.now();autoselect=0;stopButton.hidden=false
@@ -83,48 +74,33 @@ function startTour(){
  choose('fashion');step(0)
 }
 button.onclick=startTour;stopButton.onclick=stopTour
-for(let event of ['touchstart','wheel','pointerdown','keydown'])addEventListener(event,e=>{if(e.target!==button&&e.target!==stopButton&&e.target.id!=='filmStop')stopTour()},{passive:true,capture:true})
+for(let event of ['touchstart','wheel','pointerdown','keydown'])addEventListener(event,e=>{if(e.target!==button&&e.target!==stopButton)stopTour()},{passive:true,capture:true})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTour()})
 function runTour(now){
  const t=(now-started)/1000
- const mobile=innerWidth<=700, factor=mobile?1.38:1
- let elapsed=t/factor
- const entry=5.75
- if(t>=entry*factor && t<entry*factor+13){
-   const playTime=t-entry*factor
-   if(!p.open && playTime<11.8)openFilm(0,true)
-   if(p.open && playTime<11.8){
-     if(mobile && playTime>8.5){
-       const last=cards[3].getBoundingClientRect()
-       if(last.bottom>innerHeight)scrollBy({top:last.bottom-innerHeight+36,behavior:"instant"})
-     }
-     const index=Math.min(3,Math.floor(playTime/3))
-     if(index!==filmIndex)changeFilm(index)
-   }else if(p.open&&!leaving)closeFilm()
+ const factor=innerWidth<=700?1.25:1
+ const entry=4.8*factor
+ const index=Math.max(0,Math.min(3,Math.floor((t-entry)/3)))
+ if(t<entry+12){
+   if(index!==scene){scene=index;hero.dispatchEvent(new CustomEvent('tourfilm',{detail:index}))}
+   const end=sections[1].getBoundingClientRect().top+scrollY
+   scrollTo({top:end*smooth((t/factor-2.6)/2.2),behavior:'instant'})
    return
  }
- if(t>=entry*factor+13){
-   if(p.open&&!leaving)closeFilm()
-   elapsed-=13/factor
- }
- const starts=[0,2.7,8.3,15.8,21.2,26.7]
- let n=starts.reduce((a,x,i)=>elapsed>=x?i:a,0)
- let local=elapsed-starts[n]
- const pos=i=>i===0?0:sections[i].getBoundingClientRect().top+scrollY
- let target=pos(n),extra=Math.max(0,sections[n].offsetHeight-height())
- const prev=n?pos(n-1)+Math.max(0,sections[n-1].offsetHeight-height()):0
- let y=prev+(target-prev)*smooth(local/1.48)+extra*smooth((local-1.6)/((starts[n+1]||33)-starts[n]-2))
- if(n===1 && mobile && t>=entry*factor+13)y=target+extra
+ const elapsed=(t-12)/factor
+ const starts=[0,2.6,4.8,12.3,17.7,23.2]
+ const n=starts.reduce((a,x,i)=>elapsed>=x?i:a,0)
+ const local=elapsed-starts[n]
+ const pos=i=>sections[i].getBoundingClientRect().top+scrollY
+ const extra=i=>Math.max(0,sections[i].offsetHeight-height())
+ const prev=pos(n-1)+extra(n-1)
+ const y=prev+(pos(n)-prev)*smooth(local/1.48)+extra(n)*smooth((local-1.6)/((starts[n+1]||29.5)-starts[n]-2))
  scrollTo({top:Math.round(y),behavior:'instant'})
- if(!n){pointerX=Math.sin(t*2.35)*.8;pointerY=Math.cos(t*1.6)*.52}
- if(n!==scene){
-  scene=n;autoselect=0
-  cards.forEach((card,i)=>{const clip=card.querySelector('video');if(n===1&&i===1)clip.play().catch(()=>{});else clip.pause()})
- }
+ if(n!==scene){scene=n;autoselect=0}
  if(n===3&&local>=2.5+autoselect*1.35&&autoselect<2)choose(['concert','love'][autoselect++])
  if(n===4&&local>=2.3+autoselect*1.05&&autoselect<3)step(++autoselect)
  if(n===5&&local>2.25&&!autoselect){autoselect++;q('.iris svg').animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:950})}
- if(elapsed>=33)stopTour()
+ if(elapsed>=29.5)stopTour()
 }
 if('IntersectionObserver' in window){
  let observer=new IntersectionObserver(entries=>{
@@ -140,12 +116,6 @@ if('IntersectionObserver' in window){
 if(location.hash==='#show')window.addEventListener('load',startTour,{once:true})
 
 
-const reel=q('.reel'), freeze=q('.freeze')
-freeze.onclick=()=>{
- const paused=reel.classList.toggle('paused')
- freeze.textContent=paused?'▶':'Ⅱ'
- freeze.setAttribute('aria-label',paused?'Продолжить бегущую строку':'Приостановить бегущую строку')
-}
 const copy=q('#author .copy'),invitation=q('.invitation')
 const heading=copy.querySelector('h2')
 heading.setAttribute('aria-label','Сначала я слушаю')
@@ -199,84 +169,3 @@ function develop(){
  how.style.setProperty('--light',(25+light*53)+'%')
 }
 update()
-
-
-const decks=[...p.querySelectorAll('video')],filmTrack=q('#filmTrack')
-let filmIndex=0,deck=0,leaving=false,playing=true,filmFrame=0,openedFrom,animation
-const filmEase={duration:800,easing:'cubic-bezier(.22,.78,.19,1)'}
-data.forEach((row,i)=>{
- const dot=document.createElement('button');dot.setAttribute('aria-label',row[1]);dot.onclick=()=>changeFilm(i);filmTrack.append(dot)
-})
-function bounds(i){
- const r=cards[i].querySelector('.still').getBoundingClientRect()
- const width=innerWidth,height=innerHeight
- return 'inset('+[Math.max(0,r.top),Math.max(0,width-r.right),Math.max(0,height-r.bottom),Math.max(0,r.left)].map(n=>n+'px').join(' ')+')'
-}
-function stripPath(t,dir){
- const pts=['0% 100%']
- for(let j=0;j<10;j++){
-  let level=100-100*smooth((t-.034*(dir>0?j:9-j))/.694)
-  pts.push(j*10+'% '+level+'%',(j+1)*10+'% '+level+'%')
- }
- pts.push('100% 100%')
- return 'polygon('+pts.join(',')+')'
-}
-function playState(on){
- playing=on;const el=q('#playFilm')
- el.textContent=on?'Ⅱ':'▶';el.setAttribute('aria-label',on?'Приостановить фильм':'Продолжить фильм')
- if(on)decks[deck].play().catch(()=>{if(decks[deck].paused){el.textContent='▶';playing=false}})
- else decks[deck].pause()
-}
-function changeFilm(index,first=false){
- if(leaving||!p.open)return
- const i=(index+data.length)%data.length
- if(i===filmIndex&&!first)return
- const old=decks[deck],dir=index>filmIndex?1:-1
- animation?.cancel();old.className='outgoing'
- deck=1-deck;filmIndex=i
- const next=decks[deck],row=data[i]
- next.poster=row[0]+'.jpg';next.src=row[0]+'.mp4';next.className='current'
- q('#count').textContent='0'+(i+1)+'    /    04     ·     Демо'
- p.querySelector('h3').textContent=row[1];playState(true)
- if(!first&&!reduce.matches){
-  animation=next.animate(Array.from({length:41},(_,n)=>({clipPath:stripPath(n/40,dir)})),{duration:1020,easing:'linear'})
-  animation.onfinish=()=>{old.pause();old.className=''}
-  p.querySelector('h3').animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],{duration:520,delay:280,fill:'backwards'})
- }else{old.pause();old.className=''}
-}
-function updateFilm(){
- if(!p.open)return
- const el=decks[deck]
- Array.from(filmTrack.children).forEach((dot,i)=>dot.style.setProperty('--progress',i<filmIndex?1:i>filmIndex?0:(el.currentTime/el.duration||0)))
- filmFrame=requestAnimationFrame(updateFilm)
-}
-function openFilm(i,auto=false){
- if(p.open)return
- openedFrom=document.activeElement;leaving=false
- cards.forEach(c=>c.querySelector('video').pause())
- const start=bounds(i)
- p.showModal();q('#filmStop').hidden=!auto;changeFilm(i,true);updateFilm()
- if(!reduce.matches)p.animate([{clipPath:start},{clipPath:'inset(0px 0px 0px 0px)'}],filmEase)
-}
-function closeFilm(){
- if(!p.open||leaving)return
- leaving=true
- const end=bounds(filmIndex),r=cards[filmIndex].getBoundingClientRect()
- if(reduce.matches||r.top>=innerHeight||r.bottom<=0){p.close();return}
- p.animate([{clipPath:'inset(0px 0px 0px 0px)'},{clipPath:end}],{...filmEase,fill:'forwards'}).onfinish=()=>p.close()
-}
-p.onclose=()=>{
- p.getAnimations().forEach(a=>a.cancel());animation?.cancel()
- cancelAnimationFrame(filmFrame);decks.forEach(el=>{el.pause();el.className=''});leaving=false
- if(!touring&&!b.open)openedFrom?.focus({preventScroll:true})
-}
-p.oncancel=e=>{e.preventDefault();stopTour();closeFilm()}
-q('#filmStop').onclick=()=>{stopTour();closeFilm()}
-p.querySelector('.close').onclick=()=>{stopTour();closeFilm()}
-q('#previous').onclick=()=>changeFilm(filmIndex-1)
-q('#nextFilm').onclick=()=>changeFilm(filmIndex+1)
-q('#playFilm').onclick=()=>playState(!playing)
-p.onkeydown=e=>{if(e.key==='ArrowRight')changeFilm(filmIndex+1);if(e.key==='ArrowLeft')changeFilm(filmIndex-1)}
-let startTouch
-p.addEventListener('touchstart',ev=>{startTouch=ev.touches[0].clientX},{passive:true})
-p.addEventListener('touchend',ev=>{const dx=ev.changedTouches[0].clientX-startTouch;if(Math.abs(dx)>54)changeFilm(filmIndex-Math.sign(dx))},{passive:true})

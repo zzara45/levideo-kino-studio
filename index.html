@@ -19,6 +19,8 @@ small,.meta{font-size:.81em;letter-spacing:.03em}.meta{display:block;color:var(-
 </style><link href="depth.css?v=6" rel="stylesheet">
 <style>
 @font-face{font-family:c;src:url(display.ttf);font-display:swap}
+#stage #works{position:absolute;bottom:0;left:0;width:1px;height:100dvh;min-height:0;padding:0;pointer-events:none;background:none}
+#stage #works::before,#stage #works::after{display:none}
 #stage #studio{height:auto;max-height:none;min-height:0;overflow:visible;padding:0;perspective:none;transform:none;background:#151312}
 #stage #studio:before,#stage #studio:after{display:none}
 .accessible{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden}
@@ -130,9 +132,8 @@ nav a{font-size:clamp(11px,.88vw,16px);font-weight:750;color:#230f0e;padding:.8e
 <dialog><button id="close" aria-label="Закрыть">×</button><div class="inside"><img src="behind.png" alt=""><div class="copy"></div></div></dialog>
 </template></div>
 <script>if(!document.querySelector('#studio').shadowRoot){const host=document.querySelector('#studio');host.attachShadow({mode:'open'}).append(host.querySelector('template').content)}</script>
-<script src="lens.js?v=1"></script>
-<section id="works">
-<div class="reel"><div class="belt" aria-hidden="true"><div><span>ПРОЕКТЫ</span><i>✦</i><span>ПРОЕКТЫ</span><i>✦</i><span>ПРОЕКТЫ</span><i>✦</i></div><div><span>ПРОЕКТЫ</span><i>✦</i><span>ПРОЕКТЫ</span><i>✦</i><span>ПРОЕКТЫ</span><i>✦</i></div></div><button class="freeze" aria-label="Приостановить бегущую строку">Ⅱ</button></div><div class="row head"><h2>Избранные работы</h2><p>Выберите фильм. Переключайте работы стрелками или смахивайте в сторону.</p></div><div class="grid"></div><p class="note">Демонстрационные фрагменты · Оригинальные фильмы будут добавлены позже.</p></section>
+<script src="lens.js?v=2"></script>
+<div id="works" aria-hidden="true"></div>
 </div><section id="author"><div class="copy"><small>Левон Бенклян / Видеограф</small><h2>Сначала<br>я слушаю</h2><p>Перед съёмкой я задаю один вопрос. Если из всего фильма останется один кадр, что в нём должно быть?</p><p>Для кого-то это взгляд перед выходом на сцену. Для дизайнера — то, как ткань ложится на плечо. С этой детали я начинаю продумывать свет, движение камеры и ритм монтажа.</p><a class="line" href="#contact">Рассказать о своей идее ↗</a></div></section>
 
 <section id="color"><div class="row head"><h2>Свет и цвет</h2><p id="caption" aria-live="polite"></p></div><div class="lab"><figure><div class="monitor"><img id="shot" src="fashion.jpg" alt="Кадр из проекта"></div><figcaption aria-label="Оттенки кадра"></figcaption><div class="strip"></div></figure>
@@ -140,21 +141,11 @@ nav a{font-size:clamp(11px,.88vw,16px);font-weight:750;color:#230f0e;padding:.8e
 <section id="how"><div class="row head"><h2>От идеи до фильма</h2><a class="line" href="#contact">Обсудить сроки и стоимость ↗</a></div><div class="timeline" role="tablist" aria-label="Этапы съёмки"></div><div id="step" role="tabpanel" aria-live="polite"></div></section>
 <section id="contact"><div class="invitation"><span class="meta">Левон Бенклян</span><h2>Что будем<br>снимать?</h2><p>Выберите направление съёмки. Я подскажу, с чего начать.</p><div class="topics"></div><button class="draft"><span class="iris" aria-hidden="true"><svg viewBox="0 0 100 100"></svg><b>↗</b></span><span>Обсудить съёмку<small>Открыть черновик</small></span></button></div></section>
 </main><button id="stop" hidden>Ⅱ &nbsp; Остановить показ</button><footer><a class="logo" href="#studio">LEVIDEO.FILM</a><a href="#works">Работы</a><a href="#author">Обо мне</a><a href="#color">Свет и цвет</a><a href="#how">Этапы</a><a href="#contact">Контакты</a><button id="tour">Автопоказ</button><a href="#studio">Наверх ↑</a></footer>
-<dialog id="player" aria-label="Показ работ">
-<div class="screen"><video muted playsinline loop></video><video muted playsinline loop></video></div>
-<div class="filmTop"><span class="logo">LEVIDEO.FILM</span><button class="close" aria-label="Закрыть показ">×</button></div>
-<div class="filmInfo"><small id="count"></small><h3></h3><button class="draft line">Обсудить похожую съёмку ↗</button></div>
-<div class="transport"><button id="previous" aria-label="Предыдущий фильм">←</button><button id="playFilm" aria-label="Приостановить фильм">Ⅱ</button><button id="nextFilm" aria-label="Следующий фильм">→</button><div id="filmTrack"></div><button id="filmStop" hidden>Остановить показ</button></div></dialog>
+
 <dialog id="brief"><div class="row"><h3>Ваша идея</h3><button class="close" aria-label="Закрыть">×</button></div><textarea aria-label="Текст сообщения"></textarea><button class="cta" id="copy">Скопировать текст</button><small>В демоверсии сообщение остаётся у вас. Отправка отключена.</small></dialog>
 <script>
-const q=s=>document.querySelector(s),p=q('#player'),b=q('#brief'),v=q('#player video'),ta=q('textarea')
-const data=[['love','Истории пар','Прогулка вдвоём. Жесты, паузы и смех, знакомые только вам.'],['fashion','Мода','Силуэт, фактура ткани и движение модели в кадре.'],['concert','Концерты','Свет со сцены, руки над толпой и отклик зала.'],['perfume','Предметная съёмка','Один флакон. Свет очерчивает стекло и открывает цвет аромата.']]
-for(const [id,title,sub] of data){
- const el=document.createElement('button');el.className='work';el.innerHTML='<span class="still"><video preload="none" muted loop playsinline poster="'+id+'.jpg" src="'+id+'.mp4"></video></span><strong>'+title+'</strong><small>'+sub+'</small>';q('.grid').append(el)
- const clip=el.querySelector('video');el.onpointerenter=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)clip.play().catch(()=>{})};el.onpointerleave=()=>clip.pause()
- el.onclick=()=>{clip.pause();openFilm(data.findIndex(row=>row[0]===id))}
-}
+const q=s=>document.querySelector(s),b=q('#brief'),ta=q('textarea')
+const data=[['love','Истории пар'],['fashion','Мода'],['concert','Концерты'],['perfume','Предметная съёмка']]
 q('#brief .close').onclick=()=>b.close()
 q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);q('#copy').textContent='Текст скопирован'}catch{ta.select();q('#copy').textContent='Скопируйте выделенный текст'}}
-</script><script src="tones.js"></script><script src="depth.js?v=7"></script></html>
-
+</script><script src="tones.js"></script><script src="depth.js?v=8"></script></html>

@@ -14,6 +14,13 @@ Array.from(id('strip').children).forEach((el,i)=>el.classList.toggle('active',i=
 }
 items.forEach(([file,title],i)=>{let b=document.createElement('button');b.style.backgroundImage='url('+file+'.jpg)';b.setAttribute('aria-label',title);b.onclick=()=>select(i);id('strip').append(b)})
 select(0)
+root.host.addEventListener('tourfilm',event=>{
+ stop()
+ playing=true
+ id('pause').textContent='Ⅱ　Пауза'
+ if(current!==event.detail)select(event.detail)
+ else if(active)v.play().catch(()=>{})
+})
 setInterval(()=>{if(!active)return;let t=v.currentTime;id('clock').textContent='00:00:'+String(Math.floor(t)).padStart(2,'0')+':'+String(Math.floor(t%1*25)).padStart(2,'0')},80)
 function measure(){
 w=stage.clientWidth;h=stage.clientHeight;d=$('.rail').offsetHeight-h
@@ -39,7 +46,7 @@ let x;gal.ontouchstart=e=>x=e.touches[0].clientX;gal.ontouchend=e=>{let l=x-e.ch
 on('works',()=>move(1));on('films',()=>move(1));on('back',()=>move(0));on('next',()=>select(current+1));on('pause',()=>{playing=!playing;if(playing)v.play();else v.pause();id('pause').textContent=playing?'Ⅱ　Пауза':'▷　Смотреть'})
 function about(){copy.innerHTML='<small>01　/　ЗА КАМЕРОЙ</small><h2>Левон<br>Бенклян</h2><p>Сначала я слушаю. Прошу вас рассказать, какой момент хочется запомнить или что зритель должен почувствовать.</p><p>Из этого складывается съёмка. Я выбираю свет, ищу ракурс и сам собираю фильм за монтажным столом.</p><button id="ask">Обсудить съёмку　↗</button>';on('ask',contact);modal.showModal()}
 function contact(){copy.innerHTML='<small>02　/　ЗАЯВКА НА СЪЁМКУ</small><h2>Что снимаем?</h2><select aria-label="Тип съёмки">'+items.map(t=>'<option>'+t[2]+'</option>').join('')+'<option>Другой проект</option></select><textarea rows="4" placeholder="Город, дата, ваша идея…" aria-label="Детали"></textarea><button id="send">Скопировать заявку　↗</button>';if(active)$('select').selectedIndex=current;on('send',async()=>{let t="Левон, здравствуйте! Хочу обсудить проект — "+$('select').value+". "+$('textarea').value;try{await navigator.clipboard.writeText(t);id('send').textContent='Скопировано ✓'}catch{$('textarea').value=t;$('textarea').select()}});modal.showModal()}
-on('pass',about);on('about',()=>location.hash='author');on('contact',()=>location.hash='contact');on('close',()=>modal.close());modal.onclick=e=>{if(e.target===modal)modal.close()}
+on('pass',about);on('about',()=>location.hash='author');on('contact',()=>{if(active)setTopic(current);location.hash='contact'});on('close',()=>modal.close());modal.onclick=e=>{if(e.target===modal)modal.close()}
 function demo(){move(1,2500);let q=seq;[1,2,3,0].forEach((n,i)=>setTimeout(()=>{if(q===seq)select(n)},4800+2800*i));setTimeout(()=>{if(q===seq)move(0,1900)},15400)}
 on('auto',demo);measure();addEventListener('load',()=>{measure();if(location.hash==='#lens'){let q=seq;setTimeout(()=>{if(seq===q)demo()},2100)}})
 
