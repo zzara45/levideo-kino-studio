@@ -317,7 +317,215 @@ html:has(#player[open]){overflow:hidden}
 .accessible{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden}
 footer{flex-wrap:wrap}footer a,footer button{font-size:14px}
 </style><main>
-<div id="stage"><h1 class="accessible">Левон Бенклян — видеограф и монтажёр LEVIDEO</h1>
+<style>html{scroll-padding-top:0}
+main h2,main #step em,main .timeline strong,#brief h3{font-family:G;font-weight:400;letter-spacing:-.023em;line-height:1.06}
+main p,#brief textarea{letter-spacing:0;line-height:1.5}
+main button,footer a,.line{letter-spacing:0}
+#brief textarea{font-size:16px}
+main :focus-visible,footer :focus-visible{outline:3px solid #d29349;outline-offset:3px}
+#anatomy{background:radial-gradient(ellipse at 70% 50%,#513726,transparent 66%),linear-gradient(#141210,#251b13 52%,#12110f);color:#fff2db;padding-block:clamp(48px,5vw,104px)}
+.study{display:grid;grid-template-columns:40% 56%;gap:0 4%;align-items:center}
+.words{align-self:end}.words small,.dna{color:#edca94;font:650 13px/1.5 M;letter-spacing:.09em;text-transform:uppercase}
+#anatomy h2{font-size:clamp(52px,7.4vw,140px);line-height:.95;margin:22px 0}
+.words p{font-size:clamp(16px,1.26vw,24px);max-width:36ch;color:#f0ddc6}
+.plates{position:relative;grid-area:1/2/3/3;aspect-ratio:1.17;width:100%;align-self:center;isolation:isolate}
+#planes,.plates video{position:absolute;inset:0}
+.plates video{width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity .18s;pointer-events:none}
+.plates.split video{opacity:0}
+.plane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.plane img{width:100%;display:block;outline:1px solid rgb(255 225 179 / var(--border));will-change:transform}
+.plane span{position:absolute;font:600 clamp(13px,1.15vw,20px) M;text-shadow:1px 1px 4px #000;white-space:nowrap;border-bottom:1px solid #ffdfac;padding-bottom:4px;color:#ffeacc}
+.plane span:after{content:'';position:absolute;bottom:-3px;width:6px;height:6px;border-radius:50%;background:#ffdda7}
+.plane:nth-child(odd) span{right:0;text-align:right}
+.plane:nth-child(odd) span:after{left:0}
+.plane:nth-child(even) span{left:0}
+.plane:nth-child(even) span:after{right:0}
+.controls{align-self:start;margin-top:14px;max-width:430px}
+.controls input{width:100%;accent-color:#e9c18b;height:44px;margin:0;cursor:ew-resize}
+.controls div,.dna{display:flex;justify-content:space-between;align-items:center}
+.controls button{font:650 clamp(13px,1vw,18px) M;min-height:46px;color:#f9e6ca}
+#openShot{background:#f6dfbd;color:#20170e;padding:0 1em}
+.monitor{--ratio:50%;isolation:isolate}
+.monitor #flat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--ratio)) 0 0);filter:contrast(.75) saturate(.46) brightness(1.09)}
+.monitor input{position:absolute;z-index:3;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+.monitor input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.monitor input::-moz-range-thumb{width:1px;height:100%}
+.monitor:focus-within{outline:2px solid #efbc73;outline-offset:3px}
+.compareMark{position:absolute;left:var(--ratio);top:0;bottom:0;background:#ffebc8;width:2px;box-shadow:0 1px 5px #15100d}
+.compareMark:after{content:'‹ ›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:100%;background:#ffebc8;color:#251809;width:42px;text-align:center;font:650 23px/42px M}
+.side{position:absolute;top:10%;color:white;background:#17120ecc;padding:5px 10px;font:600 13px M}
+.side.before{left:7%}.side.after{right:7%}
+#color .demoNote{font:500 13px/1.45 M;margin:10px 0 24px;color:#dfc9ab}
+.dna output{font:500 13px M;text-transform:none;letter-spacing:0}
+#color figcaption{height:46px}
+#color figcaption button{flex:1;transition:flex .36s;position:relative}
+#color figcaption button[aria-pressed=true]{flex:1.6;box-shadow:inset 0 0 0 2px #fce3b8}
+.score{margin:2.1vw auto 0}.score svg{width:100%;height:clamp(36px,4vw,84px);overflow:visible}
+#trace{stroke:#ffe1ae;stroke-width:2;transition:stroke-dashoffset .65s ease}
+#beat{transition:transform .65s ease}
+#how .timeline{margin-top:8px}
+#how .timeline button{align-items:center;text-align:center}
+#how .timeline button:before,#how .timeline button:after{display:none}
+#how .timeline svg{margin-top:8px}
+@media(max-width:760px){
+.study{display:flex;flex-direction:column;align-items:stretch}.words,.controls{align-self:stretch;max-width:none}
+#anatomy h2{font-size:11vw;margin:12px 0 16px}#anatomy br{display:none}#anatomy h2 br+*{margin:0}
+.words p{font-size:15px;max-width:none;margin-bottom:18px}
+.plates{aspect-ratio:.93}.controls{margin-top:8px}
+#how .timeline{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#how .timeline strong{font:600 clamp(11px,3.12vw,17px)/1.2 M;letter-spacing:-.035em}
+#how .timeline svg{width:36px}
+#how .timeline small{font-size:10px}
+#author p,#step p,.invitation p,#caption{font-size:16px;line-height:1.48}
+#color .dna{font-size:11px}
+#color .dna output{font-size:12px}
+#how #step{min-height:245px}
+}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}#tour{display:none}}
+.plateArt{width:100%;position:relative;transform-style:preserve-3d}
+.plateArt i{position:absolute;height:1px;width:1px}
+.plane span{position:absolute;z-index:5;width:auto!important;border:none;padding:0;color:#ffedd2;line-height:1.1}
+.plane span:after{display:none}
+.plane:nth-child(odd) span{text-align:right}
+#leaders{position:absolute;inset:0;width:100%;height:100%;z-index:4;overflow:visible;pointer-events:none}
+#leaders path,#sampleLine path{stroke:#f7d7a5;stroke-width:1.35;fill:none;filter:drop-shadow(0 1px 2px #2e1604)}
+#leaders circle,#sampleLine circle{stroke:#ffdfad;stroke-width:1.5;fill:#362419}
+#color figure{position:relative}
+#sampleLine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#sampleLine path{stroke-width:2}
+#sampleLine circle{stroke-width:2}
+#color figcaption button[aria-pressed=true]{flex:1;box-shadow:inset 0 0 0 2px #fce3b8}
+#color .monitor #flat{object-position:center}
+#color .monitor img{display:block}
+.score{position:relative}
+.score svg{height:clamp(48px,5.4vw,96px)}
+#how .timeline button[aria-selected=true] strong{color:#ffe5b4}
+#how .timeline button[aria-selected=true] svg{filter:drop-shadow(0 2px 10px #ffc16a70)}
+#how #step{padding-top:1em}
+#how .timeline button[aria-selected=false]{color:#cebfac}
+.score:before{position:absolute;content:'';inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#f6c58699 0 1px,transparent 1px 2.5%) left center/100% 6px no-repeat;opacity:.48}
+#beat{filter:drop-shadow(0 0 5px #ffc179)}
+@media(max-width:760px){
+#anatomy{padding-block:35px}
+.plates{margin-block:8px}
+#anatomy .words p{margin:0 0 13px}
+#color .head p{font-size:15px}
+#how .timeline button:nth-child(2) strong{font-size:clamp(10.5px,3vw,16px)}
+main .topics button{min-height:44px}footer a{padding:8px 0}
+}
+#leaders,#sampleLine,.score svg{margin:0}
+#color .monitor:has(input[value]) .side{pointer-events:none}
+#anatomy .plateArt{will-change:transform}
+#anatomy .plateArt img{will-change:auto}
+#anatomy .controls button:focus-visible{outline-offset:3px}
+#color .channel{width:40px;height:40px}
+@media(max-width:360px){#anatomy .controls button{font-size:12px}#anatomy .plane span{font-size:12px}}
+#sampleLine{overflow:visible}
+#color figure:has(figcaption [aria-pressed=true]) .side,#color figure:has(figcaption [aria-pressed=true]) .compareMark{visibility:hidden}
+#color .monitor:has(input:focus-visible) .compareMark{visibility:visible}
+#color .monitor input{z-index:8}
+button,a,input,textarea{-webkit-tap-highlight-color:rgba(235,191,130,.14)}
+@font-face{font-family:Prata;src:url(prata.ttf);font-display:swap}
+@font-face{font-family:Onest;src:url(onest.ttf);font-weight:100 900;font-display:swap}
+#author,#color,#anatomy,#how,#contact,footer,#brief{font-family:Onest,sans-serif;font-weight:430}
+#author .copy h2,#anatomy .words h2,#color .head h2,#how .head h2,#contact .invitation h2,#step em,#brief h3{font-family:Prata,serif;font-weight:400;line-height:1.13;letter-spacing:-.043em}
+#author .copy h2{font-size:clamp(52px,5.1vw,106px)}
+#author .copy small,#contact .meta,.words small,#color .dna,#color .dna output,#color .demoNote{font-family:Onest,sans-serif}
+#author .copy small,#contact .meta,.words small{font-weight:560;letter-spacing:.115em;color:#e5bd87}
+#anatomy .words h2{font-size:6.45vw}
+#color .head h2,#how .head h2{font-size:6vw}
+#contact .invitation h2{font-size:5.4vw}
+#color .head p,#author p,#step p,.invitation p{font-size:clamp(16px,1.24vw,24px);letter-spacing:0;line-height:1.55}
+#color .lab h3{font:520 clamp(21px,1.75vw,36px)/1.2 Onest;letter-spacing:-.02em}
+#anatomy .plane span,.controls button{font-family:Onest}
+#anatomy .plane span{font-weight:510;cursor:pointer;pointer-events:auto;padding:5px 0;white-space:nowrap}
+#anatomy .plane span b{font:400 1.1em Prata;color:#fcd59a;margin-right:.42em}
+#anatomy .plateArt:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--border);background:linear-gradient(135deg,#edbe6d60,transparent 45%),linear-gradient(30deg,transparent 77%,#fed59430);border:1px solid #f0c28e;box-shadow:inset 0 0 32px #f9d3964d}
+#anatomy .plates.split{background:radial-gradient(ellipse,#cc873d22,transparent 65%)}
+#anatomy .plates.split:before{content:'';position:absolute;inset:9% 12%;background:repeating-radial-gradient(circle at 50% 54%,transparent 0 15%,#ffdcaa29 15.1% 15.25%,transparent 15.5% 22%);mask-image:radial-gradient(ellipse,black,transparent 84%)}
+#anatomy .plane.lit .plateArt{filter:drop-shadow(0 0 10px #eabc6f99)}
+#anatomy .plane.lit span{color:#ffcb71}
+#anatomy .plane.dim .plateArt{opacity:.36}
+.plateArt{transition:opacity .38s,filter .38s}
+#anatomy .words p{min-height:4.65em}
+#anatomy .words small:before,.chapter:before{content:'';display:inline-block;width:32px;height:1px;vertical-align:middle;margin-right:12px;background:currentColor}
+.chapter{font:560 12px/1.45 Onest;letter-spacing:.14em;text-transform:uppercase;color:#e8c391;margin-bottom:18px}
+#how #step em{font-size:clamp(34px,3.35vw,80px);font-style:normal}
+#how .timeline svg,#how .timeline small{display:none}
+#how .timeline strong{font:500 clamp(17px,1.45vw,30px)/1.25 Onest;letter-spacing:.01em}
+#how .timeline button{gap:8px;padding:5px 0}
+#how .timeline button:before{display:block;position:static;content:attr(data-no);background:none;width:auto;height:auto;font:400 clamp(52px,5vw,104px)/1.1 Prata;letter-spacing:-.055em;color:#95816a;transition:color .4s}
+#how .timeline button[aria-selected=true]:before{color:#ffe4b9}
+#how .timeline{margin:12px 0 26px}
+#how .score{margin-top:2.5vw;background:linear-gradient(90deg,transparent,#f1c37d0c,transparent)}
+#how .score svg{height:clamp(68px,7.2vw,140px)}
+#how #step{display:grid;grid-template-columns:.87fr 1.5fr 2fr;align-items:center;gap:3vw;border-top:1px solid #f6dbaf45;padding-top:2vw}
+#how #step svg{margin:0;width:100%;height:auto}
+#how .head{margin-bottom:0}
+#color .lab{align-items:start}
+#color .monitor{border:1px solid #ae895c61}
+#color .dna{font-size:14px;letter-spacing:.09em}
+#color figcaption{height:56px;gap:0;overflow:hidden;isolation:isolate}
+#color figcaption button{transform:skewX(-18deg);margin-right:1px;outline-offset:-4px}
+#color figcaption button:first-child{margin-left:-10px}
+#color figcaption button:last-child{margin-right:-10px}
+#color .strip{margin-top:14px}
+#color .axis{font:450 13px Onest;color:#e7caa2}
+#color .lab .hint{font:430 15px/1.5 Onest}
+.irisPalette{display:flex;gap:1.65vw;align-items:center;padding:0 0 20px;margin-bottom:21px;border-bottom:1px solid #edc98c40}
+.irisPalette svg{flex:none;width:33%;margin:0;overflow:visible}
+.irisPalette strong{display:block;color:#f6d49e;font:400 clamp(23px,2.05vw,40px)/1.18 Prata;letter-spacing:-.03em}
+.irisPalette p{margin:10px 0 0;font:430 15px/1.4 Onest;max-width:26ch;color:#e0d2c1}
+.irisPalette path{cursor:pointer;transition:opacity .32s;stroke:#f5d7a4b0;stroke-width:.55}
+.irisPalette path:hover,.irisPalette path:focus{stroke:white;stroke-width:2}
+#color .lab .channel{font:550 14px Onest}
+@media(max-width:900px){
+#author .copy h2,#contact .invitation h2{font-size:6vw}
+#color .head h2,#how .head h2{font-size:6.45vw}
+#how .timeline strong{font-size:15px}
+}
+@media(max-width:700px){
+#author .copy h2,#contact .invitation h2{font-size:11.9vw}
+#anatomy .words h2,#color .head h2,#how .head h2{font-size:10.2vw;line-height:1.18}
+#anatomy .words h2{font-size:9.55vw}
+#anatomy .words p{font-size:15px}
+#color .head p,#author p,#step p,.invitation p{font-size:16px;line-height:1.46}
+#color .head p{margin-top:4px}
+#how .timeline button strong,#how .timeline button:nth-child(2) strong{font:520 clamp(11px,3.3vw,16px)/1.3 Onest;letter-spacing:-.035em}
+#how .timeline button:before{font-size:10vw}
+#how .timeline{grid-template-columns:22fr 31fr 24fr 23fr;margin-block:5px 23px}
+#how #step{display:grid;grid-template-columns:25% 1fr;align-items:center;gap:16px 5vw;padding:26px 0 0}
+#how #step p{grid-column:1/-1;margin:0;align-self:start}
+#how #step em{font-size:8vw}
+#how #step svg{width:100%}
+#how .score{margin-top:22px}
+.irisPalette{gap:20px}.irisPalette svg{width:34%}
+.irisPalette p{font-size:14px}
+#color .dna,#color .dna output{font-size:12px}
+#color .lab .channel{height:36px;width:36px}
+#color .lab h3{font-size:20px}
+.chapter,.words small{font-size:11px}
+}
+#orbit{transition:transform .65s ease}
+#anatomy .plane span{z-index:8}
+#anatomy .plane{pointer-events:none}
+#anatomy .plane span:focus-visible{outline:2px solid #ffd294;outline-offset:3px}
+#anatomy .plane span[inert]{pointer-events:none}
+#anatomy .plates video{z-index:9}
+#anatomy .words small{letter-spacing:.09em}
+#color .irisPalette svg path:focus-visible{outline:none;stroke-width:3}
+#how #step em{font-family:Prata,serif;letter-spacing:-.035em;line-height:1.18;overflow-wrap:normal}
+#anatomy .plane span{min-height:28px}
+#anatomy .plane span b{letter-spacing:-.03em}
+#anatomy .plane span:hover{color:#fcd08d}
+#anatomy .words p:after{content:''}
+#anatomy .words small{font-family:Onest}
+#how #step p{margin-block:0}
+#color .monitor img{transform-origin:center}
+#color .irisPalette path[aria-pressed=true]{stroke:#fff5d3;stroke-width:3}
+#color .irisPalette path:focus-visible{outline:1px solid #f7c47f}
+@media(max-width:380px){#how #step em{font-size:7.05vw}#anatomy .plane span{font-size:12px}}
+</style><div id="stage"><h1 class="accessible">Левон Бенклян — видеограф и монтажёр LEVIDEO</h1>
 <div id="studio"><template shadowrootmode="open"><style>
 
 *{box-sizing:border-box}:host{margin:0;font:500 16px m;background:#190908;color:#fff8ec}button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}button:focus-visible{outline:3px solid orange}.rail{height:230vh}section{position:sticky;top:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 53% 78%,#fff5d6,transparent 58%),linear-gradient(172deg,#380913,#8d2129 34%,#cf7061 57%,#fed9ac 82%,#ad6852)}section:before{content:'';position:absolute;inset:0;opacity:.11;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0.filmTitle65v165H0z'/%3E%3C/svg%3E")}
@@ -454,11 +662,76 @@ section{background-color:#201c18;height:100vh;height:100dvh}
  nav button{padding:.75em .55em;font-size:9.5px;white-space:nowrap}
 }
 
+#pass{width:min(14.2vw,24dvh);left:11.6%;translate:-50% 0;rotate:0deg;animation:hanging 5.6s ease-in-out infinite;transform-origin:50% 0;container-type:inline-size}
+@keyframes hanging{0%,100%{rotate:-2.8deg}50%{rotate:2.5deg}}
+#pass:hover{animation-play-state:running}
+#pass .case{padding:11cqw 3.5cqw 4cqw;transform-origin:50% 0;animation:swivel 4.7s ease-in-out infinite;box-shadow:inset 1px 1px 3px #fffd,inset -2px -2px 4px #130d0855,0 5px 15px #190e0450}
+#pass .case:after{opacity:.32;animation-duration:9s}
+#pass .tape{width:14cqw;background:repeating-linear-gradient(4deg,#fff4 0 1px,#62431a20 1px 2px),repeating-linear-gradient(90deg,#36251612 0 1px,transparent 1px 3px),linear-gradient(90deg,#8f7253,#ffebcb 9%,#ccb498 15%,#f5e4c8 84%,#9a7c5a 95%,#e3d0ad)}
+#pass .pin{font-size:10cqw}
+#pass .paper{padding:6cqw;color:#34251b;background:linear-gradient(128deg,#fffaf1,#efdfc6)}
+#pass strong{font:780 16.2cqw/1 M;letter-spacing:-.065em}
+#pass img{height:56cqw;margin:5cqw 0;filter:none;object-position:left}
+#pass .person{display:block;font:400 10.8cqw/1.1 G;white-space:nowrap;letter-spacing:-.035em}
+#pass small{font:680 5.6cqw/1.2 M;letter-spacing:.05em}
+#pass:focus-visible,button:focus-visible,a:focus-visible,.reel:focus-within{outline:3px solid #fbbe69;outline-offset:3px}
+#info p,#films,nav button,nav a{letter-spacing:0}
+#info p{line-height:1.45}
+nav button,nav a{font-size:clamp(13px,1vw,17px);min-height:44px;display:flex;align-items:center}
+#row{gap:16px}
+#row .filmTitle{font-family:G;font-weight:400;letter-spacing:-.02em;line-height:1.06}
+#row .tag,#pause{min-height:44px;font-size:14px}
+#strip button{min-height:44px}
+.reel{width:100%;height:clamp(46px,6.5dvh,76px);position:relative;background:center / 100% 100%;border-block:1px solid #fbe2bf80;--at:0%}
+.reel:after{content:'';position:absolute;pointer-events:none;top:-4px;bottom:-4px;left:var(--at);width:3px;background:#fff0cf;box-shadow:0 1px 4px #000}
+.reel:before{content:'';position:absolute;left:var(--at);top:-6px;translate:-42% 0;border-inline:7px solid transparent;border-top:8px solid #fff0cf}
+.reel input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+.shade{background:linear-gradient(#100b07bb,transparent 35%,#100a0540 54%,#0e0906ed)}
+#hud .meta{font:600 13px M}
+#hud .meta b:before{color:#f8c17a}
+#hud .meta a{color:#fff2d9;text-decoration:underline;text-underline-offset:5px;background:#1b100ac9;padding:10px}
+@media(max-width:750px){
+#pass{width:clamp(62px,17.8vw,102px);left:13.6%;animation-name:pendulum}
+#pass .person{display:none}#pass small{font-size:8cqw;letter-spacing:0}
+#info p{font-size:clamp(14px,3.6vw,17px)}
+nav button,nav a{font-size:12px;padding:0 9px;min-height:40px}
+#row .tag,#pause{font-size:12px}#row .tag{padding:.65em}
+#hud .meta{font-size:11px;padding:9px;align-items:center;letter-spacing:0}
+#hud .meta a{padding:9px 5px}
+#hud{inset:13% 5% 4%}#strip{width:100%}#strip button{flex:1;min-width:0}
+}
+@media(max-width:355px){nav button{font-size:11px;padding:0 6px}nav b{margin-left:15%}nav b small{font-size:9px}#row{gap:11px}#hud .meta{font-size:10px}#info p{font-size:13px;margin-bottom:10px}}
+@media(max-height:510px) and (orientation:landscape){#strip{width:35%}#row{gap:6px}#hud .meta{padding:4px 9px}#hud{top:19%}#row .filmTitle{font-size:30px}#row .tag,#pause{min-height:36px}#pass{width:12vw}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}#auto{visibility:hidden!important}}
+@media(max-aspect-ratio:6/5){nav a{display:none}nav b{white-space:nowrap;flex-shrink:0}nav button{white-space:nowrap}}
+@media(max-width:365px){nav b{font-size:14px;margin-left:14%}nav button{font-size:10.5px;padding:0 6px}nav #contact{font-size:0}nav #contact:after{content:'Обсудить ↗';font-size:11px}}
+@media(max-width:400px){#hud .meta a{font-size:11px}#hud .meta b{font-size:10px}}
+@media(max-width:420px){nav b{font-size:16px;margin-left:14%;letter-spacing:-.055em}nav b small{font-size:10px}nav button{font-size:11px;padding-inline:7px}}
+@media(max-width:370px){nav b{font-size:14px}nav b small{font-size:9px}}
+button,a,input{-webkit-tap-highlight-color:rgba(235,191,130,.14)}
+#gallery{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#453124,#15100b 74%)}
+#gallery #deck{overflow:hidden;isolation:isolate}
+#gallery #deck video{object-position:50% 50%}
+#gallery #hud{font-family:Onest}
+#gallery .filmTitle{font:400 clamp(50px,5.7vw,125px)/1.15 Prata;letter-spacing:-.04em;margin:.15em 0 .32em}
+#gallery .meta,#gallery button{font-family:Onest}
+#gallery .meta a{margin-left:auto;margin-right:20px}
+#gallery #deck video[data-file=fashion]{object-fit:contain}
+#gallery .shade{pointer-events:none}
+@media(max-width:750px){
+#gallery .filmTitle{font-size:9vw}
+#gallery .meta a{margin:0}
+#gallery .meta{position:relative}
+#gallery #row{gap:13px}
+#gallery #count{font-size:13px}
+#gallery .tag,#gallery #pause{font-size:12px}
+#gallery:has(video:last-child[data-file=fashion]) .shade{background:linear-gradient(#0c070640,transparent 23%,transparent 54%,#140d07a6)}
+}
 </style><div class="rail"><section><div id="title"><div class="letters" role="img" aria-label="Кино"><img src="kino-k.webp" alt=""><img src="kino-i.webp" alt=""><img src="kino-n.webp" alt=""><img src="kino-o.webp" alt=""></div></div>
 <picture style="display:contents"><source media="(max-width:700px)" srcset="levon-small.webp"><img id="man" fetchpriority="high" style="aspect-ratio:2/3" src="levon.webp" alt="Левон Бенклян с камерой"></picture>
-<button id="pass" aria-label="Пропуск на площадку — о Левоне"><span class="tape"></span><span class="pin"></span><span class="case"><span class="paper"><strong>FILM CREW</strong><small>LEVIDEO.FILM <span>№ 001</span></small><img src="badge.webp" alt=""><small>ЛЕВОН БЕНКЛЯН <span>↗</span></small><small>ВИДЕОГРАФ <span>МОНТАЖ</span></small><span class="bar"></span></span></span></button>
+<button id="pass" aria-label="За кадром — о Левоне"><span class="tape"></span><span class="pin"></span><span class="case"><span class="paper"><strong>LEVIDEO</strong><img src="behind.webp" alt=""><span class="person">Левон Бенклян</span><small>ЗА КАДРОМ <span>↗</span></small></span></span></button>
 <div id="info"><div class="motto">В каждом кадре — вы</div><h2><span>Снимаю</span> <em>и монтирую</em></h2><p>Фильмы для людей, артистов и брендов</p><button id="films">Смотреть работы <i>↓</i></button></div><button id="auto">▷　Автопоказ</button>
-<div id="gallery"><div id="deck"></div><div class="shade"></div><div id="hud"><div class="meta"><b>REC · ДЕМО</b><span id="clock"></span></div><div id="row"><div><span id="count"></span><h2 class="filmTitle"></h2><button class="tag" id="next">Следующая работа　→</button><button id="pause">Ⅱ　Пауза</button></div><div id="strip"></div></div></div></div>
+<div id="gallery"><div id="deck"></div><div class="shade"></div><div id="hud"><div class="meta"><b>REC · ДЕМО</b><a href="#anatomy">Разбор кадра</a><span id="clock"></span></div><div id="row"><div><span id="count"></span><h2 class="filmTitle"></h2><button class="tag" id="next">Следующая работа　→</button><button id="pause">Ⅱ　Пауза</button></div><div id="strip"></div><div class="reel"><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Перемотка выбранного фильма"></div></div></div></div>
 <nav><b>LEVIDEO<small>Левон Бенклян</small></b><button id="back">↑ В начало</button><button id="about">Обо мне</button><button id="works">Работы</button><a href="#how">Как я работаю</a><button id="contact">Обсудить съёмку　↗</button></nav>
 </section></div>
 <dialog><button id="close" aria-label="Закрыть">×</button><div class="inside"><img src="behind.webp" loading="lazy" alt=""><div class="copy"></div></div></dialog>
@@ -468,11 +741,20 @@ section{background-color:#201c18;height:100vh;height:100dvh}
 <div id="works" aria-hidden="true"></div>
 </div><section id="author"><div class="copy"><small>Левон Бенклян / Видеограф</small><h2>Сначала<br>я слушаю</h2><p>Перед съёмкой я задаю один вопрос. Если из всего фильма останется один кадр, что в нём должно быть?</p><p>Для кого-то это взгляд перед выходом на сцену. Для дизайнера — то, как ткань ложится на плечо. С этой детали я начинаю продумывать свет, движение камеры и ритм монтажа.</p><a class="line" href="#contact">Рассказать о своей идее ↗</a></div></section>
 
-<section id="color"><div class="row head"><h2>Свет и цвет</h2><p id="caption" aria-live="polite"></p></div><div class="lab"><figure><div class="monitor"><img id="shot" src="fashion.jpg" alt="Кадр из проекта"></div><figcaption aria-label="Оттенки кадра"></figcaption><div class="strip"></div></figure>
-<div><h3>Распределение света</h3><div id="lum"></div><div class="row axis"><span>Тени</span><span>Полутона</span><span>Свет</span></div><div class="row"><h3>Цвет в кадре</h3><div class="channels"></div></div><div id="rgb"></div><div class="row axis"><span>Левый край</span><span>Правый край</span></div><p class="hint">Меняйте кадры и включайте каналы R, G, B, чтобы сравнить оттенки.</p></div></div></section>
-<section id="how"><div class="row head"><h2>От идеи до фильма</h2><a class="line" href="#contact">Обсудить сроки и стоимость ↗</a></div><div class="timeline" role="tablist" aria-label="Этапы съёмки"></div><div id="step" role="tabpanel" aria-live="polite"></div></section>
+<section id="anatomy">
+<div class="study"><div class="words"><small>Студийный этюд　/　Демо</small><h2>Анатомия <br>кадра</h2>
+<p>Камень даёт опору. Тонкий блик очерчивает стекло. Двигайте ползунок и нажимайте на названия слоёв.</p></div>
+<div class="plates" aria-label="Флакон на камне в луче света">
+<div id="planes"></div><video playsinline muted preload="auto" poster="freeze.webp" src="clips/perfume.mp4"></video>
+</div>
+<div class="controls"><input type="range" aria-label="Расстояние между слоями" min="0" max="100" value="0" id="spread">
+<div><button id="openShot">Разобрать кадр</button><button id="liveShot">Смотреть сцену ↗</button></div></div>
+</div></section>
+<section id="color"><div class="chapter">Лаборатория　/　Цвет</div><div class="row head"><h2>Свет и цвет</h2><p id="caption" aria-live="polite"></p></div><div class="lab"><figure><div class="monitor"><img id="shot" src="fashion.jpg" alt="Кадр из проекта"><img alt="" id="flat" src="fashion.jpg"><span class="compareMark"></span><span class="side before">До</span><span class="side after">После</span><input type="range" id="compare" aria-label="Доля кадра до обработки" value="50"></div><p class="demoNote">Демо · «До» смоделировано на том же кадре.</p><div class="dna">Цветовая ДНК <output id="tone">Выберите оттенок</output></div><figcaption aria-label="Оттенки кадра"></figcaption><div class="strip"></div></figure>
+<div><div class="irisPalette"></div><h3>Распределение света</h3><div id="lum"></div><div class="row axis"><span>Тени</span><span>Полутона</span><span>Свет</span></div><div class="row"><h3>Цвет в кадре</h3><div class="channels"></div></div><div id="rgb"></div><div class="row axis"><span>Левый край</span><span>Правый край</span></div><p class="hint">Меняйте кадры и включайте каналы R, G, B, чтобы сравнить оттенки.</p></div></div></section>
+<section id="how"><div class="chapter">Режиссёрская партитура</div><div class="row head"><h2>От идеи до фильма</h2><a class="line" href="#contact">Обсудить сроки и стоимость ↗</a></div><div class="score" aria-hidden="true"><svg viewBox="0 0 800 64" preserveAspectRatio="none"><path id="curve" fill="none" stroke="#eed1aa66" stroke-width="1.5" d="M0 48 Q100 62 200 30 T400 34 T600 33 T800 16"/><use href="#curve" stroke="#ffe6b6" id="trace"/><circle r="6" fill="#ffe5b6" id="beat"/></svg></div><div class="timeline" role="tablist" aria-label="Этапы съёмки"></div><div id="step" role="tabpanel" aria-live="polite"></div></section>
 <section id="contact"><div class="camera-turn" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="turn/m32.webp"><img loading="lazy" decoding="async" src="turn/d32.webp" width="864" height="810" alt=""></picture><canvas width="864" height="810"></canvas></div><div class="invitation"><span class="meta">Левон Бенклян</span><h2>Что будем<br>снимать?</h2><p>Выберите направление съёмки. Я подскажу, с чего начать.</p><div class="topics"></div><button class="draft"><span class="iris" aria-hidden="true"><svg viewBox="0 0 100 100"></svg><b>↗</b></span><span>Обсудить съёмку<small>Открыть черновик</small></span></button></div></section>
-</main><button id="stop" hidden>Ⅱ &nbsp; Остановить показ</button><footer><a class="logo" href="#studio">LEVIDEO.FILM</a><a href="#works">Работы</a><a href="#author">Обо мне</a><a href="#color">Свет и цвет</a><a href="#how">Этапы</a><a href="#contact">Контакты</a><button id="tour">Автопоказ</button><a href="#studio">Наверх ↑</a></footer>
+</main><button id="stop" hidden>Ⅱ &nbsp; Остановить показ</button><footer><a class="logo" href="#studio">LEVIDEO.FILM</a><a href="#works">Работы</a><a href="#author">Обо мне</a><a href="#anatomy">Анатомия кадра</a><a href="#color">Свет и цвет</a><a href="#how">Этапы</a><a href="#contact">Контакты</a><button id="tour">Автопоказ</button><a href="#studio">Наверх ↑</a></footer>
 
 <dialog id="brief"><div class="row"><h3>Ваша идея</h3><button class="close" aria-label="Закрыть">×</button></div><textarea aria-label="Текст сообщения"></textarea><button class="cta" id="copy">Скопировать текст</button><small>В демоверсии сообщение остаётся у вас. Отправка отключена.</small></dialog>
 <script>
@@ -480,4 +762,4 @@ const q=s=>document.querySelector(s),b=q('#brief'),ta=q('textarea')
 const data=[['love','Истории пар'],['fashion','Мода'],['concert','Концерты'],['perfume','Предметная съёмка']]
 q('#brief .close').onclick=()=>b.close()
 q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);q('#copy').textContent='Текст скопирован'}catch{ta.select();q('#copy').textContent='Скопируйте выделенный текст'}}
-</script><script defer src="lens.js?v=3"></script><script defer src="tones.js"></script><script defer src="depth.js?v=10"></script></html>
+</script><script defer src="lens.js?v=3"></script><script defer src="tones.js"></script><script defer src="depth.js?v=10"></script><script defer src="studio.js"></script></html>
